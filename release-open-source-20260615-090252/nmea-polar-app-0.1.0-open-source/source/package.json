@@ -1,0 +1,45 @@
+{
+  "name": "nmea-polar-app",
+  "version": "0.1.0",
+  "description": "Desktop app for NMEA0183/AIS polar performance monitoring",
+  "author": "NMEA Polar App contributors",
+  "license": "MIT",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "check": "node --check src/main.js && node --check src/preload.js && node --check src/nmea/parser.js && node --check src/nmea/hub.js && node --check src/polar/polar.js && node --check src/storage/jsonStore.js && node --check src/ui/app.js && node --check src/ui/mapView.js && node --check src/utils/geo.js && node --check src/utils/performanceColor.js",
+    "dist": "electron-builder --win portable",
+    "dist:installer": "electron-builder --win nsis"
+  },
+  "keywords": [
+    "nmea",
+    "ais",
+    "sailing",
+    "polar",
+    "electron"
+  ],
+  "dependencies": {
+    "csv-parse": "latest",
+    "leaflet": "^1.9.4",
+    "serialport": "latest"
+  },
+  "devDependencies": {
+    "electron": "latest",
+    "electron-builder": "latest"
+  },
+  "build": {
+    "appId": "fr.nmea.polarapp",
+    "productName": "NMEA Polar App",
+    "npmRebuild": false,
+    "files": [
+      "src/**/*",
+      "data/**/*",
+      "!data/config.json",
+      "!data/boats.json",
+      "package.json"
+    ],
+    "directories": {
+      "output": "dist"
+    }
+  }
+}

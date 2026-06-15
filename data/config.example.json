@@ -1,0 +1,14 @@
+{
+  "source": {
+    "type": "replay",
+    "filePath": "data/replay-le-havre-figaro3-v4.nmea",
+    "intervalMs": 350
+  },
+  "selectedMmsi": "227300101",
+  "rabbitMmsi": "227300102",
+  "waypoint": {
+    "name": "Bouee LH Alpha",
+    "lat": 49.455,
+    "lon": -0.125
+  }
+}

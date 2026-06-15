@@ -1,0 +1,218 @@
+.map-screen {
+  min-height: calc(100vh - 112px);
+}
+
+.map-panel {
+  padding: 0;
+  overflow: hidden;
+}
+
+.map-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px 12px;
+  align-items: center;
+  padding: 9px 10px;
+  border-bottom: 1px solid var(--border);
+  background: #f7f9fb;
+}
+
+.map-toolbar label {
+  flex-direction: row;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+
+.map-toolbar input[type="number"] {
+  width: 64px;
+  min-width: 64px;
+  min-height: 28px;
+  padding: 3px 6px;
+}
+
+.map-toolbar input[type="checkbox"] {
+  width: 15px;
+  min-width: 15px;
+  height: 15px;
+  accent-color: var(--accent);
+}
+
+#fleetMap {
+  height: calc(100vh - 215px);
+  min-height: 520px;
+  width: 100%;
+  background: #dce6ee;
+}
+
+.leaflet-container {
+  color: var(--text);
+  font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+  font-size: 13px;
+}
+
+.leaflet-control-zoom a {
+  color: var(--text);
+}
+
+.leaflet-popup-content-wrapper {
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  box-shadow: 0 6px 20px rgba(15, 23, 32, 0.16);
+}
+
+.leaflet-popup-content {
+  margin: 10px;
+}
+
+.boat-marker {
+  position: relative;
+  width: 32px;
+  height: 32px;
+}
+
+.boat-marker__shape {
+  position: absolute;
+  left: 8px;
+  top: 3px;
+  width: 16px;
+  height: 25px;
+  clip-path: polygon(50% 0, 100% 100%, 50% 78%, 0 100%);
+  background: var(--boat-color, #94a3b8);
+  border: 2px solid #ffffff;
+  box-shadow: 0 1px 5px rgba(15, 23, 42, 0.45);
+}
+
+.boat-marker.is-selected .boat-marker__shape {
+  outline: 3px solid #1769aa;
+  outline-offset: 2px;
+}
+
+.boat-marker.is-rabbit .boat-marker__shape {
+  box-shadow: 0 0 0 4px rgba(247, 181, 0, 0.7), 0 1px 5px rgba(15, 23, 42, 0.45);
+}
+
+.boat-marker.is-stale {
+  opacity: 0.58;
+}
+
+.boat-marker.is-lost .boat-marker__shape {
+  background: #657381;
+}
+
+.boat-label {
+  transform: translate(20px, -4px);
+  min-width: 112px;
+  padding: 3px 5px;
+  border: 1px solid rgba(15, 23, 32, 0.2);
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.92);
+  color: #17202a;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.25;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.18);
+}
+
+.waypoint-marker {
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  color: #17202a;
+  font-weight: 800;
+}
+
+.waypoint-marker::before {
+  content: "";
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  transform: rotate(45deg);
+  background: #f7b500;
+  border: 2px solid #17202a;
+  box-shadow: 0 1px 5px rgba(15, 23, 42, 0.35);
+}
+
+.waypoint-marker span {
+  position: relative;
+  z-index: 1;
+  font-size: 12px;
+}
+
+.map-popup {
+  min-width: 250px;
+}
+
+.map-popup h3 {
+  margin: 0 0 8px;
+  color: var(--strong);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.map-popup dl {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3px 10px;
+  margin: 0 0 10px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+}
+
+.map-popup dt {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.map-popup dd {
+  margin: 0;
+  color: var(--text);
+  font-weight: 700;
+  text-align: right;
+}
+
+.map-popup-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.map-popup-actions button {
+  min-height: 28px;
+  border-radius: 4px;
+  padding: 5px 7px;
+  font-size: 12px;
+}
+
+.map-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px 13px;
+  padding: 7px 10px;
+  border-top: 1px solid var(--border);
+  background: #f7f9fb;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.map-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.map-legend i {
+  width: 11px;
+  height: 11px;
+  border: 1px solid rgba(15, 23, 32, 0.25);
+  border-radius: 2px;
+  display: inline-block;
+}
+
+@media (max-width: 900px) {
+  #fleetMap {
+    height: 72vh;
+    min-height: 420px;
+  }
+}

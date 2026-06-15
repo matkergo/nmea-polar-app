@@ -1,0 +1,14 @@
+{
+  "227300101": {
+    "mmsi": "227300101",
+    "name": "FIGARO 3 DEMO 01",
+    "tracked": true,
+    "polarPath": "data/polars/figaro3_v4_test.csv"
+  },
+  "227300102": {
+    "mmsi": "227300102",
+    "name": "FIGARO 3 DEMO 02",
+    "tracked": true,
+    "polarPath": "data/polars/figaro3_v4_test.csv"
+  }
+}

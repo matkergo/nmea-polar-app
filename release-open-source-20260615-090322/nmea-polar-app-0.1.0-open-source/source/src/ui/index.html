@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NMEA Polar App</title>
+  <link rel="stylesheet" href="../../node_modules/leaflet/dist/leaflet.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="mapView.css">
+</head>
+<body>
+  <header>
+    <div>
+      <h1>NMEA Polar App</h1>
+      <p>Flux NMEA 0183 / AIS - Polaires - Performance temps reel</p>
+    </div>
+    <div id="status" class="badge">deconnecte</div>
+  </header>
+
+  <main>
+    <nav class="view-tabs">
+      <button class="view-tab active" data-view="dashboard">Tableau</button>
+      <button class="view-tab" data-view="map">Carte</button>
+    </nav>
+
+    <div id="dashboardView" class="app-view active">
+      <section class="panel source-panel">
+        <h2>Source NMEA</h2>
+        <div class="tabs">
+          <button class="tab active" data-source="udp">UDP</button>
+          <button class="tab" data-source="tcp">TCP</button>
+          <button class="tab" data-source="serial">Serial</button>
+          <button class="tab" data-source="replay">Replay</button>
+        </div>
+
+        <div class="source-form" data-form="udp">
+          <label>Port UDP local <input id="udpPort" value="10110"></label>
+        </div>
+        <div class="source-form hidden" data-form="tcp">
+          <label>Adresse IP <input id="tcpHost" value="192.168.1.50"></label>
+          <label>Port TCP <input id="tcpPort" value="10110"></label>
+        </div>
+        <div class="source-form hidden" data-form="serial">
+          <label>Port serie <select id="serialPort"></select></label>
+          <label>Baudrate <input id="baudRate" value="38400"></label>
+          <button id="refreshPorts">Rafraichir les ports</button>
+        </div>
+        <div class="source-form hidden" data-form="replay">
+          <label>Fichier <input id="replayFile" readonly placeholder="Choisir un fichier .nmea"></label>
+          <button id="chooseReplay">Choisir</button>
+          <label>Intervalle ms <input id="replayInterval" value="250"></label>
+        </div>
+
+        <div class="actions">
+          <button id="connect">Connecter</button>
+          <button id="disconnect" class="secondary">Deconnecter</button>
+        </div>
+      </section>
+
+      <section class="grid">
+        <div class="panel">
+          <h2>Cibles AIS</h2>
+          <div class="manual-boat">
+            <input id="manualMmsi" placeholder="MMSI manuel">
+            <input id="manualName" placeholder="Nom bateau">
+            <button id="saveBoat">Enregistrer</button>
+          </div>
+          <table>
+            <thead><tr><th>MMSI</th><th>Nom</th><th>SOG</th><th>COG</th><th>Vu</th></tr></thead>
+            <tbody id="aisTable"></tbody>
+          </table>
+        </div>
+
+        <div class="panel selected">
+          <h2>Bateau selectionne</h2>
+          <div id="selectedBoat">Aucun bateau selectionne</div>
+          <button id="choosePolar">Associer une polaire CSV</button>
+          <div id="polarInfo" class="muted"></div>
+        </div>
+      </section>
+
+      <section class="grid">
+        <div class="panel instruments">
+          <h2>Instruments</h2>
+          <div class="cards">
+            <div class="card"><span>TWS</span><strong id="tws">-</strong></div>
+            <div class="card"><span>TWA</span><strong id="twa">-</strong></div>
+            <div class="card"><span>AWS</span><strong id="aws">-</strong></div>
+            <div class="card"><span>AWA</span><strong id="awa">-</strong></div>
+            <div class="card"><span>SOG</span><strong id="sog">-</strong></div>
+            <div class="card"><span>COG</span><strong id="cog">-</strong></div>
+          </div>
+        </div>
+
+        <div class="panel performance">
+          <h2>Performance polaire</h2>
+          <div class="perf-number" id="perfPercent">-</div>
+          <div class="perf-details" id="perfDetails">Associer une polaire et recevoir TWS/TWA + SOG.</div>
+        </div>
+      </section>
+
+      <section class="grid">
+        <div class="panel">
+          <h2>Diagnostic</h2>
+          <div id="counters" class="counters"></div>
+        </div>
+        <div class="panel">
+          <h2>Erreurs</h2>
+          <pre id="errors"></pre>
+        </div>
+      </section>
+
+      <section class="panel raw">
+        <h2>Phrases NMEA brutes</h2>
+        <pre id="rawLines"></pre>
+      </section>
+    </div>
+
+    <section id="mapView" class="app-view map-screen">
+      <div class="panel map-panel">
+        <div class="map-toolbar">
+          <label><input type="checkbox" id="mapShowLabels"> Labels</label>
+          <label><input type="checkbox" id="mapShowTrails"> Traces</label>
+          <label>Trace min <input type="number" id="mapTrailMinutes" min="1" max="240" step="1"></label>
+          <label><input type="checkbox" id="mapShowVectors"> Vecteurs</label>
+          <label>Vecteur min <input type="number" id="mapVectorMinutes" min="1" max="120" step="1"></label>
+          <label><input type="checkbox" id="mapOnlyTracked"> Flotte suivie</label>
+          <label><input type="checkbox" id="mapShowWaypoint"> Waypoint</label>
+          <label><input type="checkbox" id="mapShowWaypointLine"> Ligne WP</label>
+          <label><input type="checkbox" id="mapAutoFollow"> Suivi auto</label>
+          <button id="mapFitFleet" class="secondary">Voir flotte</button>
+        </div>
+        <div id="fleetMap"></div>
+        <div class="map-legend">
+          <span><i style="background:#00c853"></i>&gt;=100%</span>
+          <span><i style="background:#62d26f"></i>95-100%</span>
+          <span><i style="background:#f59e0b"></i>90-95%</span>
+          <span><i style="background:#ef4444"></i>80-90%</span>
+          <span><i style="background:#7f1d1d"></i>&lt;80%</span>
+          <span><i style="background:#94a3b8"></i>inconnu</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="../../node_modules/leaflet/dist/leaflet.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
